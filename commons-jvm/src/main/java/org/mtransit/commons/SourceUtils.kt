@@ -28,6 +28,7 @@ object SourceUtils {
         "gismaps",
         "gtfs",
         "gtfsapi",
+        "gtfsproxy",
         "gtfs-api",
         "gtfs-static",
         "gtfs-realtime",
