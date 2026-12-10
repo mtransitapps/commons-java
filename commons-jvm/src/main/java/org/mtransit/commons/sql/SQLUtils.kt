@@ -11,7 +11,9 @@ object SQLUtils {
     const val INT_PK = "$INT PRIMARY KEY"
     const val INT_PK_AUTO = "$INT_PK AUTOINCREMENT"
     const val TXT = " text"
+    const val TXT_PK = "$TXT PRIMARY KEY"
     const val REAL = " real"
+    const val BLOB = " blob"
     const val UNIQUE = " unique"
 
     const val STRING_DELIMITER = "'"

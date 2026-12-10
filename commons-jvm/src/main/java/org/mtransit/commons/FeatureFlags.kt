@@ -7,6 +7,12 @@ object FeatureFlags {
     const val F_PRE_FILLED_DB = false
     // const val F_PRE_FILLED_DB = true // WIP
 
+    // const val F_GENERATE_GTFS_STATIC_DB = false
+    const val F_GENERATE_GTFS_STATIC_DB = true // WIP
+
+    // const val F_USE_GTFS_STATIC_DB = false
+    const val F_USE_GTFS_STATIC_DB = true // WIP
+
     const val F_TRANSITION = false
     // const val F_TRANSITION = true // WIP
 
