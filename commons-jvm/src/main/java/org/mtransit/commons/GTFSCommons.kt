@@ -11,7 +11,8 @@ object GTFSCommons {
 
     const val DB_FILE_NAME = "gtfs_rds_db" // no extension in Android resources
     const val STATIC_DB_FILE_NAME = "gtfs_static_db.db"
-    const val STATIC_DB_MANIFEST_FILE_NAME = "gtfs_static_db_manifest"
+    const val STATIC_DB_MANIFEST_RESOURCE_NAME = "gtfs_static_db_manifest"
+    const val STATIC_DB_MANIFEST_FILE_NAME = "$STATIC_DB_MANIFEST_RESOURCE_NAME.json"
     const val STATIC_DB_FORMAT_VERSION = 1
     const val STATIC_DB_SCHEMA_VERSION = 1
 
@@ -26,6 +27,10 @@ object GTFSCommons {
 
     @JvmStatic
     fun getStaticDBManifestFileName(fileBase: String) = "$fileBase$STATIC_DB_MANIFEST_FILE_NAME"
+
+    @JvmStatic
+    fun getStaticDBManifestResourceName(fileBase: String) =
+        getStaticDBManifestFileName(fileBase).removeSuffix(".json")
 
     const val T_STATIC_META = "static_meta"
     const val T_STATIC_META_K_KEY = "key"
