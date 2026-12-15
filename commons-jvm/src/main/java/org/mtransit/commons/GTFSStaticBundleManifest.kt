@@ -21,16 +21,12 @@ data class GTFSStaticBundleManifest(
     val byteLength: Long,
     @SerialName("sha256")
     val sha256: String,
-    @SerialName("source_url")
-    val sourceUrl: String?,
     @SerialName("table_counts")
     val tableCounts: Map<String, Long>,
     @SerialName("raw_payload_bytes")
     val rawPayloadBytes: Long,
     @SerialName("stored_payload_bytes")
     val storedPayloadBytes: Long,
-    @SerialName("java_version")
-    val javaVersion: String,
     @SerialName("sqlite_version")
     val sqliteVersion: String,
 )
