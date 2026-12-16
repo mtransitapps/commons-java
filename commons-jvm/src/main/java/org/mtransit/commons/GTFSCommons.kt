@@ -6,13 +6,14 @@ import org.mtransit.commons.sql.SQLInsertBuilder
 import org.mtransit.commons.sql.SQLUtils
 import java.util.regex.Pattern
 
-@Suppress("MemberVisibilityCanBePrivate", "unused")
 object GTFSCommons {
 
-    const val DB_FILE_NAME = "gtfs_rds_db" // no extension in Android resources
-    const val STATIC_DB_FILE_NAME = "gtfs_static_db.db"
-    const val STATIC_DB_MANIFEST_RESOURCE_NAME = "gtfs_static_db_manifest"
-    const val STATIC_DB_MANIFEST_FILE_NAME = "$STATIC_DB_MANIFEST_RESOURCE_NAME.json"
+    private const val DB_FILE_NAME = "gtfs_rds_db" // no extension in Android resources
+
+    private const val STATIC_DB_RESOURCE_NAME = "gtfs_static_db"
+    private const val STATIC_DB_FILE_NAME = "$STATIC_DB_RESOURCE_NAME.db"
+    private const val STATIC_DB_MANIFEST_RESOURCE_NAME = "gtfs_static_db_manifest"
+    private const val STATIC_DB_MANIFEST_FILE_NAME = "$STATIC_DB_MANIFEST_RESOURCE_NAME.json"
     const val STATIC_DB_FORMAT_VERSION = 1
     const val STATIC_DB_SCHEMA_VERSION = 1
 
@@ -23,14 +24,13 @@ object GTFSCommons {
     fun getStaticDBFileName(fileBase: String) = "$fileBase$STATIC_DB_FILE_NAME"
 
     @JvmStatic
-    fun getStaticDBResourceName(fileBase: String) = getStaticDBFileName(fileBase).removeSuffix(".db")
+    fun getStaticDBResourceName(fileBase: String) = "$fileBase$STATIC_DB_RESOURCE_NAME"
 
     @JvmStatic
     fun getStaticDBManifestFileName(fileBase: String) = "$fileBase$STATIC_DB_MANIFEST_FILE_NAME"
 
     @JvmStatic
-    fun getStaticDBManifestResourceName(fileBase: String) =
-        getStaticDBManifestFileName(fileBase).removeSuffix(".json")
+    fun getStaticDBManifestResourceName(fileBase: String) = "$fileBase$STATIC_DB_MANIFEST_RESOURCE_NAME"
 
     const val T_STATIC_META = "static_meta"
     const val T_STATIC_META_K_KEY = "key"
