@@ -6,13 +6,68 @@ import org.mtransit.commons.sql.SQLInsertBuilder
 import org.mtransit.commons.sql.SQLUtils
 import java.util.regex.Pattern
 
-@Suppress("MemberVisibilityCanBePrivate", "unused")
 object GTFSCommons {
 
-    const val DB_FILE_NAME = "gtfs_rds_db" // no extension in Android resources
+    private const val DB_FILE_NAME = "gtfs_rds_db" // no extension in Android resources
+
+    private const val STATIC_DB_RESOURCE_NAME = "gtfs_static_db"
+    private const val STATIC_DB_FILE_NAME = "$STATIC_DB_RESOURCE_NAME.db"
+    private const val STATIC_DB_MANIFEST_RESOURCE_NAME = "gtfs_static_db_manifest"
+    private const val STATIC_DB_MANIFEST_FILE_NAME = "$STATIC_DB_MANIFEST_RESOURCE_NAME.json"
+    const val STATIC_DB_FORMAT_VERSION = 1
+    const val STATIC_DB_SCHEMA_VERSION = 1
 
     @JvmStatic
     fun getDBFileName(fileBase: String) = "$fileBase$DB_FILE_NAME"
+
+    @JvmStatic
+    fun getStaticDBFileName(fileBase: String) = "$fileBase$STATIC_DB_FILE_NAME"
+
+    @JvmStatic
+    fun getStaticDBResourceName(fileBase: String) = "$fileBase$STATIC_DB_RESOURCE_NAME"
+
+    @JvmStatic
+    fun getStaticDBManifestFileName(fileBase: String) = "$fileBase$STATIC_DB_MANIFEST_FILE_NAME"
+
+    @JvmStatic
+    fun getStaticDBManifestResourceName(fileBase: String) = "$fileBase$STATIC_DB_MANIFEST_RESOURCE_NAME"
+
+    const val T_STATIC_META = "static_meta"
+    const val T_STATIC_META_K_KEY = "key"
+    const val T_STATIC_META_K_VALUE = "value"
+
+    @JvmStatic
+    val T_STATIC_META_SQL_CREATE = SQLCreateBuilder.getNew(T_STATIC_META).apply {
+        appendColumn(T_STATIC_META_K_KEY, SQLUtils.TXT_PK)
+        appendColumn(T_STATIC_META_K_VALUE, SQLUtils.TXT)
+    }.build()
+
+    const val T_SCHEDULE_STOP = "schedule_stop"
+    const val T_SCHEDULE_STOP_K_ID = "stop_id"
+    const val T_SCHEDULE_STOP_K_ENCODING = "encoding"
+    const val T_SCHEDULE_STOP_K_PAYLOAD = "payload"
+
+    @JvmStatic
+    val T_SCHEDULE_STOP_SQL_CREATE = SQLCreateBuilder.getNew(T_SCHEDULE_STOP).apply {
+        appendColumn(T_SCHEDULE_STOP_K_ID, SQLUtils.INT_PK)
+        appendColumn(T_SCHEDULE_STOP_K_ENCODING, SQLUtils.INT)
+        appendColumn(T_SCHEDULE_STOP_K_PAYLOAD, SQLUtils.BLOB)
+    }.build()
+
+    const val T_FREQUENCY_ROUTE = "frequency_route"
+    const val T_FREQUENCY_ROUTE_K_ID = "route_id"
+    const val T_FREQUENCY_ROUTE_K_ENCODING = "encoding"
+    const val T_FREQUENCY_ROUTE_K_PAYLOAD = "payload"
+
+    @JvmStatic
+    val T_FREQUENCY_ROUTE_SQL_CREATE = SQLCreateBuilder.getNew(T_FREQUENCY_ROUTE).apply {
+        appendColumn(T_FREQUENCY_ROUTE_K_ID, SQLUtils.INT_PK)
+        appendColumn(T_FREQUENCY_ROUTE_K_ENCODING, SQLUtils.INT)
+        appendColumn(T_FREQUENCY_ROUTE_K_PAYLOAD, SQLUtils.BLOB)
+    }.build()
+
+    const val PAYLOAD_ENCODING_RAW = 0
+    const val PAYLOAD_ENCODING_DEFLATE = 1
 
     // region Route
 
