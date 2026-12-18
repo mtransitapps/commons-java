@@ -38,6 +38,7 @@ object SourceUtils {
         "opendata",
         "prod",
         "storage",
+        "tirs",
         "transitapp",
         "webapps",
         "webapp",
