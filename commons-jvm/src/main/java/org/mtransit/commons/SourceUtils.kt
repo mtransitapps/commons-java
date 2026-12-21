@@ -7,6 +7,7 @@ object SourceUtils {
     private val LOG_TAG: String = SourceUtils::class.java.simpleName
 
     private val HOST_BLACK_LIST = listOf(
+        "amazonaws.com",
         "azure-api.net",
         "azurefd.net",
         "github.com",
