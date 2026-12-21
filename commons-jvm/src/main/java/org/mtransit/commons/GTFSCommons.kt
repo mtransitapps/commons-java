@@ -14,8 +14,15 @@ object GTFSCommons {
     private const val STATIC_DB_FILE_NAME = "$STATIC_DB_RESOURCE_NAME.db"
     private const val STATIC_DB_MANIFEST_RESOURCE_NAME = "gtfs_static_db_manifest"
     private const val STATIC_DB_MANIFEST_FILE_NAME = "$STATIC_DB_MANIFEST_RESOURCE_NAME.json"
-    const val STATIC_DB_FORMAT_VERSION = 1
-    const val STATIC_DB_SCHEMA_VERSION = 1
+
+    // format of the DB = packaging/container or manifest fields or compression encoding
+    const val STATIC_DB_FORMAT_VERSION = 1 // always goes up
+
+    // the SQL DB format (tables, columns...)
+    val STATIC_DB_SCHEMA_VERSION = ( // always goes up
+        1 +
+            (if (FeatureFlags.F_EXPORT_STOP_TIMEZONE_ID) 1 else 0)
+        )
 
     @JvmStatic
     fun getDBFileName(fileBase: String) = "$fileBase$DB_FILE_NAME"
