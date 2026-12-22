@@ -4,8 +4,8 @@ package org.mtransit.commons
 object FeatureFlags {
     // @formatter:off
 
-    const val F_GTFS_STATIC_DB = false
-    // const val F_GTFS_STATIC_DB = true // WIP
+    // const val F_GTFS_STATIC_DB = false
+    const val F_GTFS_STATIC_DB = true // WIP
 
     const val F_TRANSITION = false
     // const val F_TRANSITION = true // WIP
